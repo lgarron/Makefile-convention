@@ -23,7 +23,7 @@ system.
 
 ## `.PHONY`
 
-In a lot of projects it can be tricky to keep target dependencies perfectly in sync with source files and configuration files. If these are kept *nearly* but not *perfectly* in sync, this can cause lots of debugging pain. Ideally, something like a [`ninja`](https://ninja-build.org/) generator handles this problem well but such tools can be complicated to install across operating systems/ecosystems, and can be time-consuming to maintain in their own way.
+In a lot of projects it can be tricky to keep target dependencies perfectly in sync with source files and configuration files. If these are kept *nearly* but not *perfectly* in sync, this can cause lots of debugging pain. In theory, something like a [`ninja`](https://ninja-build.org/) generator handles this problem well but such tools can be complicated to install across operating systems/ecosystems, and can be time-consuming to maintain in their own way.
 
 In practice, it is much more effective for some projects to mark most targets as [`.PHONY`](https://www.gnu.org/software/make/manual/html_node/Phony-Targets.html). This reduces the purpose of `make` to a pre-installed task runner, but this is still very effective (particularly when using fast tools).
 
