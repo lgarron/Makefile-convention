@@ -8,7 +8,7 @@ system.
 
 | Target | Effect | Common Features | Commonly depends on |
 |--------|--------|-----------------|---------------------|
-| `setup` | Prepare the local repository for development. | Install dependencies, create files/folders, run immediately after `git checkout`. Usually not a dependency of `build`/`dev` (for performance). | |
+| `setup` | Prepare the local repository for development. | Install dependencies, create files/folders, run immediately after `git checkout`. Either `setup` or one of its sub-targets may be a dependency of `build`/`dev` (depending on performance for no-op setup). | |
 | `build` | Build the entire project. | Optimized code, build artifacts (e.g. `zip` files). | `clean` |
 | `dev` | Build the project in development mode. | Local server, rebuild on source file change, unminified code. |
 | `test` | Run the main project tests. | Minimal side effects. | `lint` |
