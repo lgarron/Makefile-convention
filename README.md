@@ -32,7 +32,8 @@ In practice, it is much more effective for some projects to mark most targets as
 When using `bun`:
 
 - Any dependency that invokes `node` or `bun run` on a file should depend on the `setup` target.
-- The `setup` target should be `.PHONY` and contain: `bun install --frozen-lockfile`
+- The `setup` target should be `.PHONY` and contain: `bun install --frozen-lockfile`.
+- If the project includes additional setup (e.g. installing browsers), then use `setup-js` for the dependencies and make `setup` depend on it.
 
 This ensures that `./node_modules/` are always fresh in any checkout state (especially after branch switches), bringing the JavaScript ecosystem more inline with others (e.g. Rust using `cargo`, Python using `uv`). When dependencies are already up-to-date, it runs an *extremely* fast no-op check.[^1] In particular, it can avoid a *lot* of pain on projects with multiple collaborators that otherwise arises from inconsistent dependency state.
 
