@@ -33,10 +33,10 @@ When using `bun`:
 
 - Any dependency that invokes `node` or `bun run` on a file should depend on the `setup` target.
 - The `setup` target should be `.PHONY` and contain: `bun install --frozen-lockfile`.
-- If the project includes additional setup (e.g. installing browsers), then use `setup-js` for the dependencies and make `setup` depend on it.
+- If the project includes additional setup (e.g. installing browsers), then use a target like `setup-js` for the dependencies and make `setup` depend on it.
 
 This ensures that `./node_modules/` are always fresh in any checkout state (especially after branch switches), bringing the JavaScript ecosystem more inline with others (e.g. Rust using `cargo`, Python using `uv`). When dependencies are already up-to-date, it runs an *extremely* fast no-op check.[^1] In particular, it can avoid a *lot* of pain on projects with multiple collaborators that otherwise arises from inconsistent dependency state.
 
-[^1]: For example, `make setup` in `cubing.js` takes 0.02 seconds to check about 500 dependencies. This is literally an order of magnitude faster than the blink of an eye, in a fairly large project.
+[^1]: For example, `make setup-without-playwright` in `cubing.js` takes ≈0.1 seconds to check about 500 dependencies. This is literally an order of magnitude faster than the blink of an eye, in a fairly large project.
 
 (Also note how this is an example of how a fast `.PHONY` command can be significantly more ergonomic than a lot of other options.)
