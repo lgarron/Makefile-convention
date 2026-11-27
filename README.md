@@ -1,8 +1,11 @@
 # Makefile Convention
 
-There are many build systems out there, but `make` has the benefits that 1) it's
-installed everywhere, and 2) it provides a good balance of functionality for
-small-to-medium projects. Here are common `Makefile` targets that I use so that
+There are many build systems out there, but `make` has the benefits that
+
+1) it's already in the `$PATH` by default on macOS and most Linux variants, and
+2) it provides a good balance of functionality for small-to-medium projects.
+
+Here are common `Makefile` targets that I use so that
 I can context switch between my projects without thinking about the build
 system.
 
