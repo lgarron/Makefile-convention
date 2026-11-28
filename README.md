@@ -1,6 +1,7 @@
 # Makefile Convention
 
-There are many build systems out there, but `make` has the benefits that
+They say the best camera is the one you already have with you. In the same way,
+`make` is the best task runner that's already on your system:
 
 1) it's already in the `$PATH` by default on macOS and most Linux variants, and
 2) it provides a good balance of functionality for small-to-medium projects.
